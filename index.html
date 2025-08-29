@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bharat Rana - Fine Dining Experience</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      /* Custom Styles */
+      :root {
+        --primary-color: #e63946;
+        --secondary-color: #f1faee;
+        --accent-color: #a8dadc;
+        --dark-color: #1d3557;
+        --light-color: #f1faee;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
+      }
+
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80");
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        color: white;
+      }
+
+      .navbar {
+        transition: all 0.3s ease;
+        padding: 15px 0;
+      }
+
+      .navbar-scrolled {
+        background-color: rgba(29, 53, 87, 0.95) !important;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        padding: 8px 0;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--accent-color) !important;
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #c1121f;
+        border-color: #c1121f;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-outline-light:hover {
+        background-color: transparent;
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .section-title {
+        position: relative;
+        margin-bottom: 40px;
+        font-weight: 700;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--primary-color);
+        margin: 15px auto 0;
+      }
+
+      .card {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-img-top {
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .card:hover .card-img-top {
+        transform: scale(1.05);
+      }
+
+      .dish-price {
+        color: var(--primary-color);
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .chef-special {
+        background-color: #f8f9fa;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      .about-section {
+        background: linear-gradient(
+          to right,
+          var(--secondary-color),
+          var(--accent-color)
+        );
+        border-radius: 15px;
+      }
+
+      .reservation-form {
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+      }
+
+      .form-control:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 0.25rem rgba(168, 218, 220, 0.25);
+      }
+
+      footer {
+        background-color: var(--dark-color);
+      }
+
+      .social-icons a {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        color: var(--accent-color);
+        transform: translateY(-5px);
+      }
+
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        text-decoration: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background-color: #c1121f;
+        color: white;
+        transform: translateY(-5px);
+      }
+
+      /* Animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fadeIn {
+        animation: fadeIn 1s ease forwards;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark fixed-top"
+      style="background-color: rgba(29, 53, 87, 0.9)"
+    >
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <i class="fas fa-utensils me-2"></i>
+          <span class="fw-bold">Bharat Rana</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                More
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Gallery</a></li>
+                <li><a class="dropdown-item" href="#">Testimonials</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#">Careers</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex">
+            <a href="#reservation" class="btn btn-outline-light me-2">
+              <i class="fas fa-calendar-check me-1"></i> Reserve Table
+            </a>
+            <a href="#" class="btn btn-primary">
+              <i class="fas fa-phone-alt me-1"></i> Call Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="container text-center animate-fadeIn">
+        <h1 class="display-3 fw-bold mb-4">Savor Exceptional Flavors</h1>
+        <p class="lead mb-5">
+          Experience culinary excellence with our chef-crafted dishes made from
+          locally sourced ingredients
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="#" class="btn btn-primary btn-lg px-4 py-3">
+            <i class="fas fa-book-open me-2"></i> Explore Menu
+          </a>
+          <a href="#reservation" class="btn btn-outline-light btn-lg px-4 py-3">
+            <i class="fas fa-table me-2"></i> Book a Table
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured Dishes Section -->
+    <section class="py-5 mt-5">
+      <div class="container">
+        <h2 class="text-center section-title">Featured Dishes</h2>
+        <p class="text-center text-muted mb-5">
+          Discover our most popular culinary creations
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Zm9vZCUyMGRpc2h8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=80"
+                class="card-img-top"
+                alt="Truffle Pasta"
+              />
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <h5 class="card-title mb-0">Truffle Mushroom Pasta</h5>
+                  <span class="dish-price">$24</span>
+                </div>
+                <p class="card-text">
+                  Creamy pasta with wild mushrooms and black truffle, finished
+                  with parmesan shavings.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Order Now
+                  </a>
+                  <div class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGZvb2QlMjBkaXNofGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80"
+                class="card-img-top"
+                alt="Grilled Salmon"
+              />
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <h5 class="card-title mb-0">Grilled Atlantic Salmon</h5>
+                  <span class="dish-price">$28</span>
+                </div>
+                <p class="card-text">
+                  Perfectly grilled salmon with lemon herb butter, served with
+                  seasonal vegetables.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Order Now
+                  </a>
+                  <div class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGZvb2QlMjBkaXNofGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80"
+                class="card-img-top"
+                alt="Beef Wellington"
+              />
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <h5 class="card-title mb-0">Beef Wellington</h5>
+                  <span class="dish-price">$36</span>
+                </div>
+                <p class="card-text">
+                  Prime beef tenderloin wrapped in puff pastry with mushroom
+                  duxelles and prosciutto.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Order Now
+                  </a>
+                  <div class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="#" class="btn btn-outline-dark btn-lg"
+            >View Full Menu <i class="fas fa-arrow-right ms-2"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chef Special -->
+    <section class="py-5 chef-special">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <img
+              src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNoZWYlMjBzcGVjaWFsJTIwZGlzaHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80"
+              class="img-fluid rounded shadow"
+              alt="Chef Special"
+              style="max-height: 500px; width: 100%; object-fit: cover"
+            />
+          </div>
+          <div class="col-md-6">
+            <div class="ps-md-5">
+              <h2 class="section-title">Chef's Special</h2>
+              <h3 class="h4 mb-3">Mediterranean Seafood Paella</h3>
+              <p class="lead">
+                Our executive chef's signature dish, prepared with
+                saffron-infused rice, fresh seafood, and traditional Spanish
+                spices.
+              </p>
+              <p>
+                This exquisite paella combines the freshest catch of the day
+                with imported bomba rice, simmered in a rich fish broth with
+                saffron, paprika, and a touch of lemon. Topped with clams,
+                mussels, shrimp, and calamari.
+              </p>
+              <div class="d-flex align-items-center mb-4">
+                <span class="dish-price me-4">$32</span>
+                <div class="text-warning">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                  <span class="text-dark ms-2">4.5 (128 reviews)</span>
+                </div>
+              </div>
+              <a href="#" class="btn btn-primary btn-lg">
+                <i class="fas fa-utensils me-2"></i> Order Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="py-5 about-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <h2 class="section-title">Our Story</h2>
+            <p class="lead">Crafting memorable dining experiences since 2005</p>
+            <p>
+              Founded by award-winning chef Maria Rodriguez, Bharat Rana brings
+              together traditional cooking techniques with innovative flavors.
+              We believe in the power of food to bring people together and
+              create lasting memories.
+            </p>
+            <p>
+              Our ingredients are sourced from local farmers and producers who
+              share our commitment to quality and sustainability. Each dish
+              tells a story of passion, craftsmanship, and culinary excellence.
+            </p>
+            <div class="row mt-4">
+              <div class="col-6">
+                <div class="d-flex align-items-center">
+                  <div class="bg-primary rounded-circle p-3 me-3">
+                    <i class="fas fa-users text-white fs-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="mb-0">15+</h4>
+                    <p class="mb-0">Expert Chefs</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="d-flex align-items-center">
+                  <div class="bg-primary rounded-circle p-3 me-3">
+                    <i class="fas fa-award text-white fs-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="mb-0">12</h4>
+                    <p class="mb-0">Awards Won</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 mb-4 mb-lg-0">
+            <div class="row g-3">
+              <div class="col-6">
+                <img
+                  src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzh8fHJlc3RhdXJhbnQlMjBpbnRlcmlvcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                  alt="Restaurant Interior"
+                  class="img-fluid rounded shadow"
+                />
+              </div>
+              <div class="col-6">
+                <img
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                  alt="Restaurant Atmosphere"
+                  class="img-fluid rounded shadow"
+                  style="height: 240px; width: 100%; object-fit: cover"
+                />
+              </div>
+              <div class="col-12">
+                <img
+                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cmVzdGF1cmFudCUyMGludGVyaW9yfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80"
+                  alt="Restaurant Dining"
+                  class="img-fluid rounded shadow"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Reservation form-->
+    <section id="reservation" class="py-5">
+      <div class="container">
+        <h2 class="text-center section-title">Make a Reservation</h2>
+        <p class="text-center text-muted mb-5">
+          Book your table online and secure your dining experience
+        </p>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="reservation-form">
+              <form>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label"
+                      >Email Address *</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="phone" class="form-label">Phone Number *</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="guests" class="form-label"
+                      >Number of Guests *</label
+                    >
+                    <select class="form-select" id="guests" required>
+                      <option value="" selected disabled>Select guests</option>
+                      <option value="1">1 Person</option>
+                      <option value="2">2 People</option>
+                      <option value="3">3 People</option>
+                      <option value="4">4 People</option>
+                      <option value="5">5 People</option>
+                      <option value="6">6 People</option>
+                      <option value="7">7+ People (Please call)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="date" class="form-label"
+                      >Reservation Date *</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="date"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="time" class="form-label"
+                      >Reservation Time *</label
+                    >
+                    <select class="form-select" id="time" required>
+                      <option value="" selected disabled>Select time</option>
+                      <option value="17:00">5:00 PM</option>
+                      <option value="17:30">5:30 PM</option>
+                      <option value="18:00">6:00 PM</option>
+                      <option value="18:30">6:30 PM</option>
+                      <option value="19:00">7:00 PM</option>
+                      <option value="19:30">7:30 PM</option>
+                      <option value="20:00">8:00 PM</option>
+                      <option value="20:30">8:30 PM</option>
+                      <option value="21:00">9:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="special-requests" class="form-label"
+                    >Special Requests</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="special-requests"
+                    rows="3"
+                    placeholder="Dietary restrictions, allergies, celebrations..."
+                  ></textarea>
+                </div>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary btn-lg py-3">
+                    <i class="fas fa-check-circle me-2"></i> Confirm Reservation
+                  </button>
+                </div>
+
+                <p class="text-muted mt-3 mb-0 text-center">
+                  <small
+                    >We'll confirm your reservation via email within 24
+                    hours</small
+                  >
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h4 class="text-white mb-4">
+              <i class="fas fa-utensils me-2"></i> Bharat Rana
+            </h4>
+            <p class="text-light">
+              Experience fine dining at its best with our innovative cuisine and
+              exceptional service in an elegant atmosphere.
+            </p>
+            <div class="social-icons d-flex mt-4">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-tripadvisor"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5 class="text-white mb-4">Hours</h5>
+            <ul class="list-unstyled text-light">
+              <li class="mb-2">Monday - Thursday: 5:00 PM - 10:00 PM</li>
+              <li class="mb-2">Friday - Saturday: 5:00 PM - 11:00 PM</li>
+              <li class="mb-2">Sunday: 4:00 PM - 9:00 PM</li>
+            </ul>
+            <h5 class="text-white mt-4 mb-4">Contact</h5>
+            <ul class="list-unstyled text-light">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i> 123 Bhumahi Road,
+                Foodville
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone-alt me-2"></i> (555) 123-4567
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i> abc123@example.com
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h5 class="text-white mb-4">Subscribe to Our Newsletter</h5>
+            <p class="text-light">
+              Get updates on special events, new menu items, and exclusive
+              offers.
+            </p>
+            <form>
+              <div class="input-group mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Your email address"
+                  aria-label="Email"
+                />
+                <button class="btn btn-primary" type="button">Subscribe</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <hr class="my-4 bg-light" />
+
+        <div class="row">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="text-light mb-0">
+              &copy; 2024 Bharat Rana. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item">
+                <a href="#" class="text-light">Privacy Policy</a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">Terms of Service</a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">Careers</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("navbar-scrolled");
+        } else {
+          navbar.classList.remove("navbar-scrolled");
+        }
+      });
+
+      // Back to top button
+      window.addEventListener("scroll", function () {
+        const backToTop = document.querySelector(".back-to-top");
+        if (window.scrollY > 300) {
+          backToTop.classList.add("visible");
+        } else {
+          backToTop.classList.remove("visible");
+        }
+      });
+
+      // Initialize tooltips
+      const tooltipTriggerList = [].slice.call(
+        document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      );
+      tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+      });
+
+      // Explore Menu button (placeholder functionality)
+      document
+        .querySelectorAll(".btn-primary, .btn-outline-light")
+        .forEach((btn) => {
+          if (btn.textContent.includes("Explore Menu")) {
+            btn.addEventListener("click", function (e) {
+              e.preventDefault();
+              alert("Explore Menu functionality coming soon!");
+            });
+          }
+        });
+
+      // Order Now buttons (placeholder functionality)
+      document.querySelectorAll(".btn").forEach((button) => {
+        if (button.textContent.trim().includes("Order Now")) {
+          button.addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("Order has been placed!");
+          });
+        }
+      });
+
+      // Reservation form popup
+      document
+        .querySelector("#reservation form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const date = document.getElementById("date").value;
+          if (date) {
+            alert("Reservation confirmed for " + date + "!");
+            this.reset();
+          } else {
+            alert("Please select a reservation date.");
+          }
+        });
+
+      // Newsletter subscription
+      const newsletterForm = document.querySelector("footer form");
+      if (newsletterForm) {
+        newsletterForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const emailInput = newsletterForm.querySelector(
+            'input[type="email"]'
+          );
+          if (emailInput && emailInput.value) {
+            alert("Subscribed with " + emailInput.value + "!");
+            emailInput.value = "";
+          } else {
+            alert("Please enter a valid email address.");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
